@@ -192,7 +192,7 @@ class Component implements Bootable {
 			<?php $this->list_notice(); ?>
 
 			<p class="description">
-				<?php esc_html_e( 'Every post type is a row. Portfolio is the first one; add more the same way, such as Photography or Themes. They all share the portfolio categories and tags.', 'backdrop-custom-portfolio' ); ?>
+				<?php esc_html_e( 'Every post type is a row. Add one to get started, such as Photography or Themes. They all share the portfolio categories and tags.', 'backdrop-custom-portfolio' ); ?>
 			</p>
 
 			<?php if ( empty( $rows ) ) : ?>
