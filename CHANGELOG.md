@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Category and tag slugs are now settings on **Portfolio → Settings → Permalinks**, alongside the portfolio base.
 
 ### Changed
+- The bundled framework is Backdrop framework 2.0 now instead of 1.x: the slim core (`backdrop-dev/framework` ^2.0) plus `backdrop-dev/contracts` for the `Bootable` interface. The plugin only uses the surface both lines share, so it still runs unchanged against 1.x themes by sharing the theme's framework when there is one. The 1.x bundle could still fatal on activation with a 2.0 theme, because 1.x declares the template-tag functions without guards.
 - Post types moved from the `bcp_settings` option (a fixed main type plus up to 10 extra types) into the `bcp_post_types` registry. The settings option now holds only the shared settings: title, description, rewrite base, and the category/tag slugs.
 - The 10-extra-types cap is gone: a manager with an arbitrary cap is wrong.
 - New post types default to living under the portfolio base (`/{base}/{slug}/`). Post types created in 1.x keep the root-level URL they had (`/{slug}/`), stored as a rewrite override — edit a type to move it under the base.
