@@ -69,19 +69,21 @@ register_deactivation_hook( __FILE__, function() {
 /**
  * 5.0 - Bootstrap the Backdrop framework
  *
- * The plugin must work with Backdrop framework 1.x and 2.0 themes, and the two
- * lines cannot share one request: framework 1.x declares the `Backdrop\Attr`
- * helpers without guards, while 2.0 guards the same names in its separate
- * `backdrop-dev/attr` package, so loading both copies fatals with "Cannot
- * redeclare function Backdrop\Attr\attr()".
+ * The plugin bundles Backdrop framework 2.0 (the slim core: application,
+ * container and boot only) in `vendor/`. Framework 2.0 keeps its features in
+ * separate packages, and its `booted()` / `app()` helpers are guarded, so the
+ * bundled copy can share a request with a theme's copy without the "Cannot
+ * redeclare function" fatal the 1.x bundle caused: 1.x declared the
+ * `Backdrop\Attr` helpers and the other template-tag functions without
+ * guards inside the framework package itself.
  *
- * So the bundled framework (1.x, in `vendor/`) is only loaded when no framework
- * is already present. A Backdrop theme loads its own framework in functions.php,
- * before `after_setup_theme` runs, so by the time this runs the theme's copy —
- * 1.x or 2.0 — is already there and this plugin reuses it. The plugin's own
- * code only uses the framework surface both lines share (`Application`,
- * `ServiceProvider`, `Bootable`, `booted()` / `app()`), so it runs unchanged
- * against either one.
+ * Even so, the bundled framework is only loaded when no framework is
+ * already present. A Backdrop theme loads its own framework in functions.php,
+ * before `after_setup_theme` runs, so by the time this runs the theme's copy
+ * is already there and this plugin reuses it — one application per request.
+ * The plugin's own code only uses the framework surface both lines share
+ * (`Application`, `ServiceProvider`, `Bootable`, `booted()` / `app()`), so
+ * it runs unchanged against a 1.x or 2.0 theme.
  *
  * Runs late (priority 20) so a Backdrop theme has already booted its
  * application when there is one. If `after_setup_theme` has already fired
@@ -100,7 +102,7 @@ function bcp_bootstrap(): void {
 	if ( class_exists( 'Backdrop\Core\Application' ) ) {
 		bcp_register_autoloader();
 	} else {
-		// No theme framework: fall back to the bundled copy (1.x).
+		// No theme framework: fall back to the bundled copy (2.0).
 		$bcp_autoload = plugin_dir_path( __FILE__ ) . 'vendor/autoload.php';
 
 		if ( ! file_exists( $bcp_autoload ) ) {
