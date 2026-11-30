@@ -135,7 +135,10 @@ function bcp_get_menu_choices(): array {
 }
 
 /**
- * Returns the default post type registry: Portfolio on its own.
+ * Returns the default post type registry: empty. Fresh installs start with
+ * no post types; add the first one from Portfolio -> Post Types. (2.0.0
+ * seeded a Portfolio type here, which put a "Portfolios" submenu under the
+ * Portfolio menu and collided with a user type of the same name.)
  *
  * @since  2.0.0
  * @access public
@@ -143,16 +146,7 @@ function bcp_get_menu_choices(): array {
  */
 function bcp_get_default_post_types(): array {
 
-	return [
-		'backdrop-portfolio' => [
-			'slug'     => 'portfolio',
-			'singular' => esc_html__( 'Portfolio',  'backdrop-custom-portfolio' ),
-			'plural'   => esc_html__( 'Portfolios', 'backdrop-custom-portfolio' ),
-			'rewrite'  => '',
-			'menu'     => 'portfolio',
-			'icon'     => 'dashicons-portfolio',
-		],
-	];
+	return [];
 }
 
 /**
@@ -163,8 +157,8 @@ function bcp_get_default_post_types(): array {
  * (the old `portfolio_type` and `extra_types` keys are gone), and the rewrite
  * rules are flagged for a flush.
  *
- * Runs once, guarded by the registry option existing. A fresh install just
- * seeds the default registry.
+ * Runs once, guarded by the registry option existing. A fresh install starts
+ * with an empty registry.
  *
  * @since  2.0.0
  * @access public
