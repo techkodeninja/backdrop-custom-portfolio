@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-11-30
 
 ### Added
 - A Post Types manager under the new top-level **Portfolio** menu: list, add, edit and delete post types from **Portfolio → Post Types**, instead of the extra-types table on the settings page. Every post type is a row in one registry (`bcp_post_types`); Portfolio is the seeded first row, not special code.
