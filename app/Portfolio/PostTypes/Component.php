@@ -34,7 +34,7 @@ class Component implements Bootable {
 	public $add_hook = '';
 
 	/**
-	 * Sets up the Portfolio menu and the manager pages.
+	 * Sets up the Post Types menu and the manager pages.
 	 *
 	 * @since  2.0.0
 	 * @access public
@@ -45,15 +45,15 @@ class Component implements Bootable {
 		// The top-level page is the post type list.
 		$this->menu_hook = add_menu_page(
 			esc_html__( 'Post Types', 'backdrop-custom-portfolio' ),
-			esc_html__( 'Portfolio',  'backdrop-custom-portfolio' ),
+			esc_html__( 'Post Types', 'backdrop-custom-portfolio' ),
 			'manage_options',
 			'bcp-portfolio',
 			array( $this, 'list_page' ),
 			'dashicons-portfolio'
 		);
 
-		// The list again as the first submenu, so it is labelled
-		// "Post Types" instead of "Portfolio".
+		// The list again as the first submenu, so it appears in the
+		// submenu as well as the top-level menu.
 		add_submenu_page(
 			'bcp-portfolio',
 			esc_html__( 'Post Types', 'backdrop-custom-portfolio' ),
@@ -106,7 +106,7 @@ class Component implements Bootable {
 	public function menu_labels(): array {
 
 		return [
-			'portfolio' => esc_html__( 'Under Portfolio', 'backdrop-custom-portfolio' ),
+			'portfolio' => esc_html__( 'Under Post Types', 'backdrop-custom-portfolio' ),
 			'own'       => esc_html__( 'Own menu',        'backdrop-custom-portfolio' ),
 			'hidden'    => esc_html__( 'Hidden',          'backdrop-custom-portfolio' ),
 		];
