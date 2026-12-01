@@ -7,7 +7,7 @@
  * Author URI:  https://luthemes.com
  * Text Domain: backdrop-custom-portfolio
  * Domain Path: /public/lang
- * Version:     2.1.0
+ * Version:     2.1.1
  * Requires CP: 1.0
  * Requires PHP: 7.4
  *
