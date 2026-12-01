@@ -14,15 +14,15 @@ namespace BCP\Portfolio\Manage;
 use Backdrop\Core\ServiceProvider;
 
 /**
- * Manage Provider.
+ * Sidebar Provider.
  *
- * @since  1.0.0
+ * @since  1..0.0
  * @access public
  */
 class Provider extends ServiceProvider {
 
 	/**
-	 * Binds the manage component to the container.
+	 * Binds the implementation of the attributes contract to the container.
 	 *
 	 * @since  1.0.0
 	 * @access public
@@ -34,7 +34,7 @@ class Provider extends ServiceProvider {
 	}
 
 	/**
-	 * Boots the manage component.
+	 * Boots the implementation of the attributes contract to the container.
 	 *
 	 * @since  1.0.0
 	 * @access public

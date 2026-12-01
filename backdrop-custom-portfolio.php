@@ -2,12 +2,12 @@
 /**
  * Plugin Name: Backdrop Custom Portfolio
  * Plugin URI:  https://luthemes.com/portfolio/backdrop-custom-portfolio
- * Description: Create and manage custom post types for your portfolio.
+ * Description: A simple way to create custom portfolio.
  * Author:      Benjamin Lu
  * Author URI:  https://luthemes.com
  * Text Domain: backdrop-custom-portfolio
  * Domain Path: /public/lang
- * Version:     2.1.1
+ * Version:     1.2.0
  * Requires CP: 1.0
  * Requires PHP: 7.4
  *
@@ -50,9 +50,12 @@ add_action( 'init', 'bcp_load_textdomain' );
  * The portfolio post types are registered on `init`, which has already run when a
  * plugin is activated. So activation only sets a flag, and the rewrite rules are
  * flushed on the next request, after the post types and taxonomies exist.
+ * Activation also drops the `bcp_post_types` registry left over from the 2.x
+ * manager, which this version no longer uses.
  */
 register_activation_hook( __FILE__, function() {
 	update_option( 'bcp_flush_rewrite_rules', true );
+	delete_option( 'bcp_post_types' );
 } );
 
 register_deactivation_hook( __FILE__, function() {
@@ -69,16 +72,11 @@ register_deactivation_hook( __FILE__, function() {
 /**
  * 5.0 - Bootstrap the Backdrop framework
  *
- * The plugin bundles Backdrop framework 2.0 (the slim core: application,
- * container and boot only) in `vendor/`. Framework 2.0 keeps its features in
- * separate packages, and its `booted()` / `app()` helpers are guarded, so the
- * bundled copy can share a request with a theme's copy without the "Cannot
- * redeclare function" fatal the 1.x bundle caused: 1.x declared the
- * `Backdrop\Attr` helpers and the other template-tag functions without
- * guards inside the framework package itself.
- *
- * Even so, the bundled framework is only loaded when no framework is
- * already present. A Backdrop theme loads its own framework in functions.php,
+ * The plugin bundles Backdrop framework 1.x in `vendor/`. The 1.x bundle
+ * declares its template-tag functions without guards, so loading it alongside
+ * a theme's framework 2.0 copy fatals with "Cannot redeclare function".
+ * The bundled copy is therefore only loaded when no framework is already
+ * present. A Backdrop theme loads its own framework in functions.php,
  * before `after_setup_theme` runs, so by the time this runs the theme's copy
  * is already there and this plugin reuses it — one application per request.
  * The plugin's own code only uses the framework surface both lines share
@@ -99,10 +97,10 @@ function bcp_bootstrap(): void {
 
 	// A framework is already loaded (the active theme's, 1.x or 2.0). Use it
 	// and never touch the bundled copy.
-	if ( class_exists( 'Backdrop\Core\Application' ) ) {
+	if ( class_exists( 'Backdrop\\Core\\Application' ) ) {
 		bcp_register_autoloader();
 	} else {
-		// No theme framework: fall back to the bundled copy (2.0).
+		// No theme framework: fall back to the bundled copy (1.x).
 		$bcp_autoload = plugin_dir_path( __FILE__ ) . 'vendor/autoload.php';
 
 		if ( ! file_exists( $bcp_autoload ) ) {
@@ -123,14 +121,13 @@ function bcp_bootstrap(): void {
 		require_once $bcp_autoload;
 	}
 
-	$bcp = function_exists( 'Backdrop\booted' ) && Backdrop\booted() ? Backdrop\app() : new Backdrop\Core\Application();
+	$bcp = function_exists( 'Backdrop\\booted' ) && Backdrop\booted() ? Backdrop\app() : new Backdrop\Core\Application();
 
 	$bcp->provider( BCP\Portfolio\Provider::class );
 	$bcp->provider( BCP\Portfolio\Taxonomies\Provider::class );
 
 	if ( is_admin() ) {
 		$bcp->provider( BCP\Portfolio\Manage\Provider::class );
-		$bcp->provider( BCP\Portfolio\PostTypes\Provider::class );
 		$bcp->provider( BCP\Portfolio\Settings\Provider::class );
 	}
 

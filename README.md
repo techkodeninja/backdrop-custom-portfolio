@@ -1,6 +1,6 @@
 # Backdrop Custom Portfolio
 
-A post type manager for ClassicPress, built for creative people such as artists, photographers, and web designers to showcase their work. It is built on the [Backdrop](https://github.com/backdrop-dev) framework.
+A portfolio management plugin for ClassicPress, built for creative people such as artists, photographers, and web designers to showcase their work. It is built on the [Backdrop](https://github.com/backdrop-dev) framework.
 
 ## Requirements
 
@@ -8,28 +8,22 @@ A post type manager for ClassicPress, built for creative people such as artists,
 - ClassicPress 1.0 or later
 - [Composer](https://getcomposer.org/) and [Node.js](https://nodejs.org/) for development
 
-Works with Backdrop framework 1.x and 2.0 themes: the plugin shares the theme's framework when there is one and uses its bundled copy otherwise.
-
 ## Installation
 
 1. In your admin panel, go to **Plugins → Add New** and click **Upload Plugin**.
 2. Choose the plugin's ZIP file and click **Install Now**.
 3. Click **Activate**.
 
-## Post types
+## Additional post types
 
-Go to **Portfolio → Post Types** and add a slug (used in the URL), a singular name and a plural name. Every post type is a row in one registry; Portfolio itself is the seeded first row. Each type is listed under the Portfolio menu by default (a Menu setting also lets it have its own top-level menu or be hidden), gets its own archive at `/portfolio/{slug}/` by default, and shares the portfolio categories and tags. Set a type's rewrite slug to a plain slug such as `themes` to put its archive at `/themes/` instead. Delete a type from the manager to remove it. Posts are never deleted when a type is removed.
-
-From code, add or change types with the `bcp/post_types` filter:
+The plugin registers just the Portfolio post type. From code, add or change types with the `bcp/post_types` filter:
 
 ```php
 add_filter( 'bcp/post_types', function( $types ) {
 	$types['bcp-photography'] = [
 		'singular' => 'Photo Set',
 		'plural'   => 'Photography',
-		'rewrite'  => 'portfolio/photography',
-		'menu'     => 'portfolio',
-		'icon'     => 'dashicons-portfolio',
+		'rewrite'  => 'photography',
 	];
 
 	return $types;

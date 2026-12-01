@@ -1,6 +1,6 @@
 {
     "name": "luthemes/backdrop-custom-portfolio",
-    "description": "Create and manage custom post types for your portfolio.",
+    "description": "A simple way to create a portfolio.",
     "keywords": [ "classicpress", "wordpress", "plugin" ],
     "homepage": "https://luthemes.com/portfolio/backdrop-custom-portfolio",
     "license": "GPL-2.0-or-later",
@@ -18,7 +18,6 @@
     },
     "require": {
 		"php": ">=7.4",
-		"backdrop-dev/framework": "^2.0",
-		"backdrop-dev/contracts": "^1.0"
+		"backdrop-dev/framework": "^1.0.1"
 	}
 }

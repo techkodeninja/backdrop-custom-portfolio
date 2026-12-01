@@ -1,302 +1,107 @@
-# Copyright (C) 2026 Benjamin Lu
+# Copyright (C) 2024 Benjamin Lu
 # This file is distributed under the same license as the Backdrop Custom Portfolio package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Backdrop Custom Portfolio 2.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/techkodeninja/backdrop-custom-portfolio/issues\n"
-"POT-Creation-Date: 2026-11-19 17:01:19+00:00\n"
+"Project-Id-Version: Backdrop Custom Portfolio 1.0.0\n"
+"Report-Msgid-Bugs-To: "
+"https://wordpress.org/support/plugin/backdrop-custom-portfolio\n"
+"POT-Creation-Date: 2024-04-23 16:24:00+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2024-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"X-Generator: node-wp-i18n 1.2.8\n"
+"X-Generator: node-wp-i18n 1.2.7\n"
 
-#: app/Portfolio/Component.php:35 app/Portfolio/PostTypes/Component.php:48
-#: app/Portfolio/Settings/Component.php:98 app/functions-options.php:87
-#: app/functions-options.php:149 app/functions-options.php:192
-msgid "Portfolio"
-msgstr ""
-
-#: app/Portfolio/Component.php:36 app/functions-options.php:150
-#: app/functions-options.php:193
+#: app/Portfolio/Component.php:32 app/Portfolio/Component.php:45
 msgid "Portfolios"
 msgstr ""
 
+#: app/Portfolio/Component.php:33 app/Portfolio/Component.php:34
+#: app/Portfolio/Component.php:35 app/Portfolio/Settings/Component.php:91
+#: app/functions-options.php:73
+msgid "Portfolio"
+msgstr ""
+
+#: app/Portfolio/Component.php:36 app/Portfolio/Component.php:39
+msgid "New Portfolio"
+msgstr ""
+
+#: app/Portfolio/Component.php:37
+msgid "Add New Portfolio"
+msgstr ""
+
+#: app/Portfolio/Component.php:38
+msgid "Edit Portfolio"
+msgstr ""
+
 #: app/Portfolio/Component.php:40
-#. translators: %s: post type name, e.g. Portfolio.
-msgid "New %s"
+msgid "View Portfolio"
+msgstr ""
+
+#: app/Portfolio/Component.php:41
+msgid "View Portfolios"
+msgstr ""
+
+#: app/Portfolio/Component.php:42
+msgid "Search Portfolios"
+msgstr ""
+
+#: app/Portfolio/Component.php:43
+msgid "No Portfolios found"
+msgstr ""
+
+#: app/Portfolio/Component.php:44
+msgid "No Portfolios found in trash"
+msgstr ""
+
+#: app/Portfolio/Component.php:46
+msgid "Portfolio Image"
+msgstr ""
+
+#: app/Portfolio/Component.php:47
+msgid "Set portfolio image"
+msgstr ""
+
+#: app/Portfolio/Component.php:48
+msgid "Remove portfolio image"
 msgstr ""
 
 #: app/Portfolio/Component.php:49
-#. translators: %s: post type name.
-msgid "Add New %s"
+msgid "Use as portfolio image"
+msgstr ""
+
+#: app/Portfolio/Component.php:50
+msgid "Insert into portfolio"
 msgstr ""
 
 #: app/Portfolio/Component.php:51
-#. translators: %s: post type name.
-msgid "Edit %s"
+msgid "Uploaded to this portfolio"
 msgstr ""
 
-#: app/Portfolio/Component.php:54 app/Portfolio/Component.php:56
-#. translators: %s: post type name.
-#. translators: %s: post type name, plural.
-msgid "View %s"
+#: app/Portfolio/Component.php:52
+msgid "Filter portfolios list"
 msgstr ""
 
-#: app/Portfolio/Component.php:58
-#. translators: %s: post type name, plural.
-msgid "Search %s"
+#: app/Portfolio/Component.php:53
+msgid "Portfolios list navigation"
 msgstr ""
 
-#: app/Portfolio/Component.php:60
-#. translators: %s: post type name, plural and lowercase.
-msgid "No %s found"
+#: app/Portfolio/Component.php:54
+msgid "Portfolios list"
 msgstr ""
 
-#: app/Portfolio/Component.php:62
-#. translators: %s: post type name, plural and lowercase.
-msgid "No %s found in trash"
+#: app/Portfolio/Manage/Component.php:29
+msgid "Project"
 msgstr ""
 
-#: app/Portfolio/Component.php:65
-#. translators: %s: post type name.
-msgid "%s Archives"
-msgstr ""
-
-#: app/Portfolio/Component.php:67
-#. translators: %s: post type name.
-msgid "%s Attributes"
-msgstr ""
-
-#: app/Portfolio/Component.php:69
-#. translators: %s: post type name.
-msgid "%s Image"
-msgstr ""
-
-#: app/Portfolio/Component.php:71
-#. translators: %s: post type name.
-msgid "Set %s image"
-msgstr ""
-
-#: app/Portfolio/Component.php:73
-#. translators: %s: post type name.
-msgid "Remove %s image"
-msgstr ""
-
-#: app/Portfolio/Component.php:75
-#. translators: %s: post type name.
-msgid "Use as %s image"
-msgstr ""
-
-#: app/Portfolio/Component.php:77
-#. translators: %s: post type name.
-msgid "Insert into %s"
-msgstr ""
-
-#: app/Portfolio/Component.php:79
-#. translators: %s: post type name.
-msgid "Uploaded to this %s"
-msgstr ""
-
-#: app/Portfolio/Component.php:81
-#. translators: %s: post type name.
-msgid "Filter %s list"
-msgstr ""
-
-#: app/Portfolio/Component.php:83
-#. translators: %s: post type name.
-msgid "%s list navigation"
-msgstr ""
-
-#: app/Portfolio/Component.php:85
-#. translators: %s: post type name.
-msgid "%s list"
-msgstr ""
-
-#: app/Portfolio/Component.php:87
-#. translators: %s: post type name.
-msgid "%s published."
-msgstr ""
-
-#: app/Portfolio/Component.php:89
-#. translators: %s: post type name.
-msgid "%s published privately."
-msgstr ""
-
-#: app/Portfolio/Component.php:91
-#. translators: %s: post type name.
-msgid "%s reverted to draft."
-msgstr ""
-
-#: app/Portfolio/Component.php:93
-#. translators: %s: post type name.
-msgid "%s scheduled."
-msgstr ""
-
-#: app/Portfolio/Component.php:95
-#. translators: %s: post type name.
-msgid "%s updated."
-msgstr ""
-
-#: app/Portfolio/Manage/Component.php:81
+#: app/Portfolio/Manage/Component.php:34
 msgid "Thumbnail"
 msgstr ""
 
-#: app/Portfolio/PostTypes/Component.php:47
-#: app/Portfolio/PostTypes/Component.php:59
-#: app/Portfolio/PostTypes/Component.php:60
-#: app/Portfolio/PostTypes/Component.php:189
-msgid "Post Types"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:68
-#: app/Portfolio/PostTypes/Component.php:313
-msgid "Add New Post Type"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:69
-#: app/Portfolio/PostTypes/Component.php:190
-msgid "Add New"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:109
-msgid "Under Portfolio"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:110
-msgid "Own menu"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:111
-msgid "Hidden"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:127
-msgid "Post type added."
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:130
-msgid "Post type updated."
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:133
-msgid ""
-"Post type deleted. Its posts are not deleted, but they are not shown "
-"anywhere until the post type is added again."
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:136 app/functions-options.php:342
-msgid "That post type no longer exists."
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:159
-#: app/Portfolio/PostTypes/Component.php:266
-msgid "You do not have permission to manage post types."
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:184
-#: vendor/backdrop-dev/framework/src/Comment/functions-comment.php:284
-msgid "Edit"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:185
-msgid "Delete"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:195
-msgid ""
-"Every post type is a row. Portfolio is the first one; add more the same "
-"way, such as Photography or Themes. They all share the portfolio categories "
-"and tags."
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:199
-msgid "No post types yet."
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:204
-msgid "Post Type"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:205
-#: app/Portfolio/PostTypes/Component.php:329
-msgid "Slug"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:206
-#: app/Portfolio/PostTypes/Component.php:338
-msgid "Singular"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:207
-#: app/Portfolio/PostTypes/Component.php:342
-msgid "Plural"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:208
-msgid "Rewrite"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:209
-#: app/Portfolio/PostTypes/Component.php:373
-msgid "Menu"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:210
-msgid "Posts"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:239
-msgid "Delete this post type? Its posts are not deleted."
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:313
-msgid "Edit Post Type"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:333
-msgid "Used in the default URL. For a new type, the post type name is bcp-{slug}."
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:346
-msgid "Rewrite slug"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:353
-#. translators: 1: the portfolio base, 2: the type slug placeholder.
-msgid ""
-"Leave empty to use the default URL: %1$s/%2$s (or just %1$s for the type "
-"whose slug is the base). Enter a plain slug, such as \"themes\", to put the "
-"archive at the top level, or any path."
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:364
-#. translators: %s: the current archive URL.
-msgid "Current archive: %s"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:383
-msgid "Menu icon"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:387
-msgid ""
-"A Dashicon class, for example dashicons-portfolio. Used when the type has "
-"its own menu."
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:394
-msgid "Update Post Type"
-msgstr ""
-
-#: app/Portfolio/PostTypes/Component.php:394
-msgid "Add Post Type"
-msgstr ""
-
 #: app/Portfolio/Settings/Component.php:39
-#: app/Portfolio/Settings/Component.php:286
+#: app/Portfolio/Settings/Component.php:198
 msgid "Portfolio Settings"
 msgstr ""
 
@@ -324,53 +129,27 @@ msgstr ""
 msgid "Portfolio Base"
 msgstr ""
 
-#: app/Portfolio/Settings/Component.php:78
-msgid "Category Slug"
-msgstr ""
-
-#: app/Portfolio/Settings/Component.php:79
-msgid "Tag Slug"
-msgstr ""
-
-#: app/Portfolio/Settings/Component.php:119
-#. translators: %s: the slug that was rejected.
-msgid "\"%s\" is a reserved slug, so the portfolio base was not changed."
-msgstr ""
-
-#: app/Portfolio/Settings/Component.php:136
-#. translators: %s: the slug that was rejected.
-msgid "\"%s\" is not a usable category slug, so it was not changed."
-msgstr ""
-
-#: app/Portfolio/Settings/Component.php:147
-#. translators: %s: the slug that was rejected.
-msgid "\"%s\" is not a usable tag slug, so it was not changed."
-msgstr ""
-
-#: app/Portfolio/Settings/Component.php:172
+#: app/Portfolio/Settings/Component.php:111
 msgid "General portfolio settings for your site."
 msgstr ""
 
-#: app/Portfolio/Settings/Component.php:188
+#: app/Portfolio/Settings/Component.php:127
 msgid ""
 "The name of your portfolio. May be used for the portfolio page title and "
 "other places, depending on your theme."
 msgstr ""
 
-#: app/Portfolio/Settings/Component.php:212
+#: app/Portfolio/Settings/Component.php:151
 msgid ""
 "Your portfolio description. This may be shown by your theme on the "
 "portfolio page."
 msgstr ""
 
-#: app/Portfolio/Settings/Component.php:226
-msgid ""
-"The base is the URL prefix for the portfolio categories and tags, and the "
-"default prefix for new post types. Post types already in the registry keep "
-"their own rewrite slug when the base changes — edit a type to move it."
+#: app/Portfolio/Settings/Component.php:165
+msgid "Set up custom permalinks for the portfolio section on your site."
 msgstr ""
 
-#: app/Portfolio/Settings/Component.php:293
+#: app/Portfolio/Settings/Component.php:205
 msgid "Update Settings"
 msgstr ""
 
@@ -514,115 +293,6 @@ msgstr ""
 msgid "Choose from the most used Tags"
 msgstr ""
 
-#: app/functions-options.php:317
-msgid "A slug is required."
-msgstr ""
-
-#: app/functions-options.php:321
-#. translators: %s: the slug that was rejected.
-msgid "\"%s\" is a reserved slug."
-msgstr ""
-
-#: app/functions-options.php:333
-#. translators: 1: the slug that was rejected, 2: the post type name it
-#. shortens to.
-msgid ""
-"The slug \"%1$s\" shortens to the post type name \"%2$s\", which is already "
-"in use."
-msgstr ""
-
-#: app/functions-options.php:380
-#. translators: %s: the rewrite slug that was rejected.
-msgid "The rewrite \"%s\" starts with a reserved slug."
-msgstr ""
-
-#: app/functions-options.php:400
-#. translators: 1: the rewrite slug, 2: the post type name already using it.
-msgid "The rewrite \"%1$s\" is already used by \"%2$s\"."
-msgstr ""
-
-#: backdrop-custom-portfolio.php:114
-msgid ""
-"Backdrop Custom Portfolio is missing its dependencies. Run \"composer "
-"install\" in the plugin folder, or install a release ZIP."
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Customize/Component.php:90
-msgid "Theme: Global"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Customize/Component.php:91
-msgid "Theme: Header"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Customize/Component.php:92
-msgid "Theme: Content"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Customize/Component.php:93
-msgid "Theme: Footer"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Customize/Component.php:130
-msgid "Branding"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Pagination/Pagination.php:148
-msgid "Previous"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Pagination/Pagination.php:149
-msgid "Next"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Pagination/Pagination.php:541
-msgid "&hellip;"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Site/functions-site.php:291
-msgid "https://wordpress.org"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Site/functions-site.php:292
-msgid "WordPress"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Site/functions-site.php:336
-msgid "https://www.classicpress.net"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Site/functions-site.php:337
-msgid "ClassicPress"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Util/Title.php:88
-msgid "Archives"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Util/Title.php:148
-#. Translators: %s is the search query.
-msgid "Search results for: %s"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Util/Title.php:163
-msgid "404 Not Found"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Util/Title.php:254
-#. Translators: %1$s is the week number and %2$s is the year.
-msgid "Week %1$s of %2$s"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Util/Title.php:322
-#. Translators: %s is the minute.
-msgid "Minute %s"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/functions-filters.php:200
-#. Translators: Used as a placeholder for untitled posts on non-singular views.
-msgid "(Untitled)"
-msgstr ""
-
 #. Plugin Name of the plugin/theme
 msgid "Backdrop Custom Portfolio"
 msgstr ""
@@ -632,7 +302,7 @@ msgid "https://luthemes.com/portfolio/backdrop-custom-portfolio"
 msgstr ""
 
 #. Description of the plugin/theme
-msgid "Create and manage custom post types for your portfolio."
+msgid "A simple way to create custom portfolio."
 msgstr ""
 
 #. Author of the plugin/theme
@@ -641,41 +311,4 @@ msgstr ""
 
 #. Author URI of the plugin/theme
 msgid "https://luthemes.com"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Post/functions-post.php:379
-#. Translators: Separates tags, categories, etc. when displaying a post.
-msgctxt "taxonomy terms separator"
-msgid ", "
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Util/Title.php:234
-#: vendor/backdrop-dev/framework/src/Util/Title.php:263
-msgctxt "yearly archives date format"
-msgid "Y"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Util/Title.php:256
-msgctxt "weekly archives date format"
-msgid "W"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Util/Title.php:283
-msgctxt "daily archives date format"
-msgid "F j, Y"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Util/Title.php:302
-msgctxt "hour archives time format"
-msgid "g a"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Util/Title.php:324
-msgctxt "minute archives time format"
-msgid "i"
-msgstr ""
-
-#: vendor/backdrop-dev/framework/src/Util/Title.php:344
-msgctxt "minute and hour archives time format"
-msgid "g:i a"
 msgstr ""

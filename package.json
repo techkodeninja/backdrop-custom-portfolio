@@ -1,7 +1,7 @@
 {
   "name": "backdrop-custom-portfolio",
-  "version": "2.1.1",
-  "description": "Create and manage custom post types for your portfolio.",
+  "version": "1.2.0",
+  "description": "A simple way to create a portfolio.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/techkodeninja/backdrop-custom-portfolio.git"
@@ -19,7 +19,7 @@
     "export": "node scripts/export.mjs",
     "i18n": "npm run i18n:textdomain && npm run i18n:pot",
     "i18n:textdomain": "npx wpi18n addtextdomain --exclude=vendor,node_modules",
-    "i18n:pot": "npx wpi18n makepot --domain-path=/public/lang && node scripts/fix-pot-header.mjs"
+    "i18n:pot": "npx wpi18n makepot --domain-path=/public/lang"
   },
   "type": "module",
   "devDependencies": {
