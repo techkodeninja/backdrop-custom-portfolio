@@ -34,6 +34,27 @@ class Component implements Bootable {
 	public $add_hook = '';
 
 	/**
+	 * Validation errors from the last save attempt, if any.
+	 *
+	 * Set by handle_form_actions() on the load-{$hook} action so the
+	 * form can show them. The save itself runs before any output.
+	 *
+	 * @since  2.1.1
+	 * @access public
+	 * @var    array
+	 */
+	public $form_errors = [];
+
+	/**
+	 * Form values from the last save attempt, if any.
+	 *
+	 * @since  2.1.1
+	 * @access public
+	 * @var    array|null
+	 */
+	public $form_values = null;
+
+	/**
 	 * Sets up the Portfolio menu and the manager pages.
 	 *
 	 * @since  2.0.0
@@ -71,6 +92,13 @@ class Component implements Bootable {
 			'bcp-post-type-new',
 			array( $this, 'form_page' )
 		);
+
+		// Handle deletes, saves and the not-found redirect before any
+		// output, so wp_safe_redirect() can send its headers. The page
+		// callbacks run after the admin header is printed, which is too
+		// late to redirect and left a blank page after saving.
+		add_action( 'load-' . $this->menu_hook, array( $this, 'handle_list_actions' ) );
+		add_action( 'load-' . $this->add_hook, array( $this, 'handle_form_actions' ) );
 	}
 
 	public function boot(): void {
@@ -147,13 +175,17 @@ class Component implements Bootable {
 	}
 
 	/**
-	 * Renders the post type list.
+	 * Handles the list-page delete action, before any output.
 	 *
-	 * @since  2.0.0
+	 * Runs on the load-{$hook} action, so the redirect after deleting
+	 * can send its headers. Deleting from the page callback was too
+	 * late and left a blank page.
+	 *
+	 * @since  2.1.1
 	 * @access public
 	 * @return void
 	 */
-	public function list_page() {
+	public function handle_list_actions() {
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to manage post types.', 'backdrop-custom-portfolio' ) );
@@ -175,6 +207,20 @@ class Component implements Bootable {
 
 			wp_safe_redirect( add_query_arg( 'bcp_notice', 'deleted', admin_url( 'admin.php?page=bcp-portfolio' ) ) );
 			exit;
+		}
+	}
+
+	/**
+	 * Renders the post type list.
+	 *
+	 * @since  2.0.0
+	 * @access public
+	 * @return void
+	 */
+	public function list_page() {
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to manage post types.', 'backdrop-custom-portfolio' ) );
 		}
 
 		$rows   = bcp_get_post_type_rows();
@@ -254,7 +300,79 @@ class Component implements Bootable {
 	<?php }
 
 	/**
-	 * Renders the add/edit form, and saves it on submit.
+	 * Handles the form-page save and the not-found redirect, before
+	 * any output.
+	 *
+	 * Runs on the load-{$hook} action, so the redirect after saving can
+	 * send its headers. Saving from the page callback was too late and
+	 * left a blank page after a successful save. On a failed save the
+	 * errors and the posted values are kept for the form to show.
+	 *
+	 * @since  2.1.1
+	 * @access public
+	 * @return void
+	 */
+	public function handle_form_actions() {
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to manage post types.', 'backdrop-custom-portfolio' ) );
+		}
+
+		$editing = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( $_GET['type'] ) ) : '';
+		$rows    = bcp_get_post_type_rows();
+		$row     = '' !== $editing ? ( $rows[ $editing ] ?? null ) : null;
+
+		if ( '' !== $editing && null === $row ) {
+			wp_safe_redirect( add_query_arg( 'bcp_notice', 'not-found', admin_url( 'admin.php?page=bcp-portfolio' ) ) );
+			exit;
+		}
+
+		if ( isset( $_POST['bcp_save_post_type'] ) ) {
+
+			check_admin_referer( 'bcp_save_post_type' );
+
+			$posted = isset( $_POST['bcp_post_type'] ) && is_array( $_POST['bcp_post_type'] ) ? wp_unslash( $_POST['bcp_post_type'] ) : [];
+			$values = array_merge( is_array( $row ) ? $row : $this->default_row(), $posted );
+
+			$result = bcp_validate_post_type_row( $posted, $rows, $editing );
+
+			if ( ! empty( $result['errors'] ) ) {
+				$this->form_errors = $result['errors'];
+				$this->form_values = $values;
+				return;
+			}
+
+			$rows[ $result['name'] ] = $result['row'];
+			update_option( 'bcp_post_types', $rows );
+
+			wp_safe_redirect( add_query_arg( 'bcp_notice', '' === $editing ? 'added' : 'updated', admin_url( 'admin.php?page=bcp-portfolio' ) ) );
+			exit;
+		}
+	}
+
+	/**
+	 * Default values for a new post type row.
+	 *
+	 * @since  2.1.1
+	 * @access private
+	 * @return array
+	 */
+	private function default_row(): array {
+
+		return [
+			'slug'     => '',
+			'singular' => '',
+			'plural'   => '',
+			'rewrite'  => '',
+			'menu'     => 'portfolio',
+			'icon'     => 'dashicons-portfolio',
+		];
+	}
+
+	/**
+	 * Renders the add/edit form.
+	 *
+	 * The save itself runs before any output, in handle_form_actions().
 	 *
 	 * @since  2.0.0
 	 * @access public
@@ -270,40 +388,11 @@ class Component implements Bootable {
 		$rows    = bcp_get_post_type_rows();
 		$row     = '' !== $editing ? ( $rows[ $editing ] ?? null ) : null;
 
-		if ( '' !== $editing && null === $row ) {
-			wp_safe_redirect( add_query_arg( 'bcp_notice', 'not-found', admin_url( 'admin.php?page=bcp-portfolio' ) ) );
-			exit;
-		}
-
-		$errors = [];
-		$values = is_array( $row ) ? $row : [
-			'slug'     => '',
-			'singular' => '',
-			'plural'   => '',
-			'rewrite'  => '',
-			'menu'     => 'portfolio',
-			'icon'     => 'dashicons-portfolio',
-		];
-
-		if ( isset( $_POST['bcp_save_post_type'] ) ) {
-
-			check_admin_referer( 'bcp_save_post_type' );
-
-			$posted = isset( $_POST['bcp_post_type'] ) && is_array( $_POST['bcp_post_type'] ) ? wp_unslash( $_POST['bcp_post_type'] ) : [];
-			$values = array_merge( $values, $posted );
-
-			$result = bcp_validate_post_type_row( $posted, $rows, $editing );
-
-			if ( ! empty( $result['errors'] ) ) {
-				$errors = $result['errors'];
-			} else {
-				$rows[ $result['name'] ] = $result['row'];
-				update_option( 'bcp_post_types', $rows );
-
-				wp_safe_redirect( add_query_arg( 'bcp_notice', '' === $editing ? 'added' : 'updated', admin_url( 'admin.php?page=bcp-portfolio' ) ) );
-				exit;
-			}
-		}
+		// The save ran before any output (see handle_form_actions()).
+		// On a failed save it leaves the errors and the posted values
+		// here for the form to show.
+		$errors = $this->form_errors;
+		$values = null !== $this->form_values ? $this->form_values : ( is_array( $row ) ? $row : $this->default_row() );
 
 		$base  = bcp_get_portfolio_rewrite_base();
 		$menus = $this->menu_labels();
