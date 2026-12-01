@@ -5,7 +5,7 @@ Tags: portfolio
 Requires CP: 1.0
 Tested up to: 6.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,10 @@ It is built on the Backdrop framework, so it shares the framework with Backdrop 
 The stylesheet is compiled with Vite from `resources/scss/screen.scss`. Source and build instructions are at https://github.com/techkodeninja/backdrop-custom-portfolio.
 
 == Changelog ==
+
+= 2.1.1 =
+* Saving a post type no longer leaves a blank page: the save, delete and not-found redirects now run before any output.
+* The top-level menu is now Post Types instead of Portfolio. Labels only; the menu slug and all settings are unchanged.
 
 = 2.1.0 =
 * Fresh installs no longer seed a Portfolio post type: the registry starts empty, so add the first type from Portfolio -> Post Types.
