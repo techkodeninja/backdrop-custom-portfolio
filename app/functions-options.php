@@ -123,7 +123,7 @@ function bcp_get_extra_type_name( string $slug ): string {
 
 /**
  * Where a post type shows up in the admin menu: `portfolio` (under the
- * Portfolio menu), `own` (its own top-level menu) or `hidden` (no menu entry).
+ * Post Types menu), `own` (its own top-level menu) or `hidden` (no menu entry).
  *
  * @since  1.1.0
  * @access public
