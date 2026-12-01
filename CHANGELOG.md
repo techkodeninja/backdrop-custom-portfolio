@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.1.1] - 2026-12-01
+
+### Fixed
+- Saving a post type no longer leaves a blank page: the save, delete and not-found redirects now run before any output, so the redirect headers can be sent.
+
+### Changed
+- The top-level menu is now **Post Types** instead of **Portfolio**: it manages every post type, so a Portfolio type no longer shows up as "Portfolios" under "Portfolio". Labels only; the menu slug and all settings are unchanged.
+
 ## [2.1.0] - 2026-11-30
 
 ### Changed
