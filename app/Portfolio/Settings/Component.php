@@ -33,10 +33,10 @@ class Component implements Bootable {
 	 */
 	public function admin_menu() {
 
-		// Create the settings page under the Portfolio menu.
+		// Create the settings page under the Post Types menu.
 		$this->page_hook = add_submenu_page(
 			'bcp-portfolio',
-			esc_html__( 'Portfolio Settings', 'backdrop-custom-portfolio' ),
+			esc_html__( 'Post Types Settings', 'backdrop-custom-portfolio' ),
 			esc_html__( 'Settings',           'backdrop-custom-portfolio' ),
 			'manage_options',
 			'bcp-settings',
@@ -283,7 +283,7 @@ class Component implements Bootable {
 
 		?>
 			<div class="wrap">
-				<h1><?php esc_html_e( 'Portfolio Settings', 'backdrop-custom-portfolio' ); ?></h1>
+				<h1><?php esc_html_e( 'Post Types Settings', 'backdrop-custom-portfolio' ); ?></h1>
 
 				<?php settings_errors(); ?>
 
