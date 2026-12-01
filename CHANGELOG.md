@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.1.0] - 2026-11-30
+
+### Changed
+- Fresh installs no longer seed a Portfolio post type: the registry starts empty, so add the first type from Portfolio -> Post Types. The seeded type showed up as a "Portfolios" submenu under the Portfolio menu, so creating a type called Portfolios with its own menu left two Portfolios in the admin.
+- Updating from 1.x still migrates the existing types, and existing installs keep the rows they already have.
+
 ## [2.0.0] - 2026-11-30
 
 ### Added
