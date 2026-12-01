@@ -5,7 +5,7 @@ Tags: portfolio
 Requires CP: 1.0
 Tested up to: 6.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Create and manage custom post types for your portfolio.
 
 Backdrop Custom Portfolio is a post type manager for creative people such as artists, photographers, and Web designers to showcase their work.
 
-Every post type is a row in one registry, managed from Portfolio -> Post Types. Portfolio itself is the first row; add more the same way, such as Photography or Themes. They all share the portfolio categories and tags, and each type can live under the portfolio base (for example /portfolio/themes/) or at the top level (for example /themes/).
+Every post type is a row in one registry, managed from Portfolio -> Post Types. Add one to get started, such as Photography or Themes. They all share the portfolio categories and tags, and each type can live under the portfolio base (for example /portfolio/themes/) or at the top level (for example /themes/).
 
 == Frequently Asked Questions ==
 
@@ -50,6 +50,10 @@ It is built on the Backdrop framework, so it shares the framework with Backdrop 
 The stylesheet is compiled with Vite from `resources/scss/screen.scss`. Source and build instructions are at https://github.com/techkodeninja/backdrop-custom-portfolio.
 
 == Changelog ==
+
+= 2.1.0 =
+* Fresh installs no longer seed a Portfolio post type: the registry starts empty, so add the first type from Portfolio -> Post Types.
+* Updating from 1.x still migrates the existing types, and existing installs keep the rows they already have.
 
 = 2.0.0 =
 * Post types are now managed from Portfolio -> Post Types (list, add, edit, delete) instead of the extra-types table on the settings page. Portfolio is the seeded first row of one registry.
